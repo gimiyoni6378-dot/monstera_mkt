@@ -581,32 +581,43 @@
   .point-list li:hover{border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
   .point-list .p-ico{background:var(--surface);box-shadow:var(--shadow-sm)}
 
-  /* feature grid (bento) */
-  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .feature-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px 26px;
+  /* feature grid — 6 cards in a uniform 3×2 grid (2×3 tablet, stacked mobile).
+     The dark-green card keeps only its emphasis color: same size as the rest. */
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:16px}
+  .feature-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 24px;
     box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s}
   .feature-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--green) 42%,var(--line));
     box-shadow:0 16px 36px rgba(11,61,44,.12)}
-  .feature-card .f-ico{width:48px;height:48px;border-radius:15px;background:var(--surface-2);color:var(--green);
-    display:grid;place-items:center;margin-bottom:18px}
-  .feature-card .f-ico svg{width:24px;height:24px}
-  .feature-card h3{margin:0 0 8px;font-size:1.13rem;letter-spacing:-.02em}
+  .feature-card .f-ico{width:46px;height:46px;border-radius:14px;background:var(--surface-2);color:var(--green);
+    display:grid;place-items:center;margin-bottom:16px;flex:none}
+  .feature-card .f-ico svg{width:23px;height:23px}
+  .feature-card h3{margin:0 0 8px;font-size:1.1rem;letter-spacing:-.02em;line-height:1.4}
   .feature-card p{margin:0;color:var(--ink-2);font-size:.95rem}
-  .feature-card.wide{grid-column:span 2;background:var(--green-deep);border-color:var(--green-deep);color:#eaffef;
+  .feature-card.wide{background:var(--green-deep);border-color:var(--green-deep);color:#eaffef;
     position:relative;overflow:hidden}
   .feature-card.wide::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(420px 240px at 100% 0%,rgba(95,201,142,.32),transparent 65%)}
-  .feature-card.wide h3{color:#fff;font-size:1.3rem;position:relative}
-  .feature-card.wide p{color:#bfe3d2;max-width:30em;position:relative}
+    background:radial-gradient(320px 200px at 100% 0%,rgba(95,201,142,.32),transparent 65%)}
+  .feature-card.wide h3{color:#fff;position:relative}
+  .feature-card.wide p{color:#bfe3d2;position:relative}
   .feature-card.wide .f-ico{background:rgba(95,201,142,.18);color:var(--leaf);position:relative}
-  .pipeline{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px}
-  .pipeline span{background:rgba(255,255,255,.1);border:1px solid rgba(95,201,142,.45);color:#eaffef;
-    font-size:.84rem;font-weight:800;border-radius:999px;padding:7px 14px}
-  .pipeline i{font-style:normal;color:var(--leaf);font-weight:900}
-  .feature-card .f-stat{margin-top:auto;padding-top:20px;font-size:1.7rem;font-weight:900;letter-spacing:-.03em;color:var(--green);line-height:1.1}
-  .feature-card .f-stat small{display:block;font-size:.8rem;font-weight:700;color:var(--ink-3);letter-spacing:0;margin-top:3px}
-  @media (max-width:900px){.feature-grid{grid-template-columns:1fr 1fr}.feature-card.wide{grid-column:span 2}}
-  @media (max-width:560px){.feature-grid{grid-template-columns:1fr}.feature-card.wide{grid-column:span 1}}
+  /* one-line step flow pinned to the card bottom, aligned with the stat card */
+  .pipeline{position:relative;display:flex;flex-wrap:nowrap;align-items:center;gap:5px;
+    margin-top:auto;padding-top:18px}
+  .pipeline span{flex:1;text-align:center;white-space:nowrap;background:rgba(255,255,255,.1);
+    border:1px solid rgba(95,201,142,.45);color:#eaffef;
+    font-size:.8rem;font-weight:700;border-radius:999px;padding:6px 2px;line-height:1.35}
+  .pipeline i{font-style:normal;color:var(--leaf);font-weight:900;font-size:.75rem;flex:none}
+  .feature-card .f-stat{margin-top:auto;padding-top:18px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;
+    font-size:1.55rem;font-weight:900;letter-spacing:-.03em;color:var(--green);line-height:1.15}
+  .feature-card .f-stat small{font-size:.8rem;font-weight:700;color:var(--ink-3);letter-spacing:0}
+  @media (max-width:900px){.feature-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){
+    .feature-grid{grid-template-columns:1fr;grid-auto-rows:auto;gap:12px}
+    .feature-card{padding:22px 20px}
+    .feature-card .f-ico{width:42px;height:42px;margin-bottom:13px}
+    .pipeline{padding-top:15px}
+    .feature-card .f-stat{padding-top:15px}
+  }
 
   /* flow */
   .flow-card{transition:transform .18s,border-color .18s}
@@ -983,10 +994,10 @@
       <div class="feature-grid rv-stagger">
         <article class="feature-card wide">
           <span class="f-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/></svg></span>
-          <h3>미션 제작부터 송출까지, 한 흐름으로</h3>
-          <p>개발사가 미션을 직접 만들고 리워드 매체로 송출합니다. 중간 단계를 거치지 않아 제작 의도 그대로 이용자에게 닿습니다.</p>
-          <div class="pipeline" aria-label="미션 제작, 검수, 세팅, 송출 순서">
-            <span>미션 제작</span><i>→</i><span>검수</span><i>→</i><span>세팅</span><i>→</i><span>리워드 송출</span>
+          <h3>미션 제작부터 송출까지</h3>
+          <p>개발사가 미션을 직접 만들고 리워드 매체로 송출합니다. 중간 단계 없이 제작 의도 그대로 닿습니다.</p>
+          <div class="pipeline" aria-label="미션 제작, 검수, 세팅, 리워드 송출 순서">
+            <span>제작</span><i aria-hidden="true">→</i><span>검수</span><i aria-hidden="true">→</i><span>세팅</span><i aria-hidden="true">→</i><span>송출</span>
           </div>
         </article>
         <article class="feature-card">
