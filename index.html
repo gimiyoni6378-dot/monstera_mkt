@@ -139,6 +139,8 @@
 </script>
 <script>(function(){try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('anim');window.__animFailsafe=setTimeout(function(){document.documentElement.classList.remove('anim');},2500);}}catch(e){}})();</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<!-- Paperlogy (페이퍼로지) — SIL OFL, 상업적 사용 가능. 제목·로고·핵심 숫자에만 ExtraBold(800) 사용 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/subsets/Paperlogy-dynamic-subset.css" />
 <style>
   :root{
     color-scheme: light dark;
@@ -732,6 +734,31 @@
     .rv,.rv-stagger > *,.phone .mock-body > *,.rank-card .r-label{opacity:1!important;animation:none!important}
     .rank-card .bar{transform:none!important}
   }
+
+  /* ---------- typography: Paperlogy display + Pretendard body ----------
+     B안 적용: 로고 워드마크·h1/h2·핵심 지표 숫자는 Paperlogy ExtraBold(800),
+     본문·UI는 Pretendard 400/500, 강조는 700 중심으로 정리 */
+  :root{
+    --font-body:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+    --font-display:"Paperlogy",var(--font-body);
+  }
+  body{font-family:var(--font-body);font-weight:400}
+  .brand,.footer-brand{font-family:var(--font-display);font-weight:800;letter-spacing:-.01em}
+  h1,h2{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;line-height:1.28}
+  h1{line-height:1.24}
+  .hero-metrics strong,.value-list .v-num,.feature-card .f-stat,.rank-bar .r-label{
+    font-family:var(--font-display);font-weight:800;letter-spacing:-.02em}
+  /* 강조는 700까지만 — 위계가 평평해지지 않게 */
+  .btn,.btn-kakao-big,.faq summary,.float-card,.media-logos .media-name,
+  .media-strip .label strong,.point-list strong,.value-list strong,
+  .flow-card h3,.step h3,.feature-card h3,.check-list strong,
+  .hero p.lead strong,.sec-head p strong,.flow-note strong,
+  .mock-find,.mock-submit,.mock-title strong,.rank-trend{font-weight:700}
+  nav.main a,.trust-chips li,.float-card small,.hero-metrics span,
+  .media-strip .label span,.contact-note{font-weight:500}
+  .sec-tag,.step .s-num,.mock-badge,.mock-reward .r-pill,.pipeline span,
+  .flow-card .num,.faq summary .q,.btn-kakao-big .soon{font-weight:700}
+  h3{font-weight:700}
 </style>
 </head>
 <body>
