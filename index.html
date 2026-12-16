@@ -269,12 +269,24 @@
   .fc-a{left:-26px;top:34px}
   .fc-b{right:-18px;bottom:42px}
   .fc-b .fc-ico{background:#dff3e7;color:#0b6b43}
+  .fc-c{right:-18px;top:24%}
+  .fc-c .fc-ico{background:#e2f0e4;color:#14663c}
+  .fc-d{left:-26px;bottom:24%}
+  .fc-d .fc-ico{background:#dff3e7;color:#0b6b43}
   @media (max-width:900px){
     .hero{padding:36px 0 52px}
     .hero-grid{grid-template-columns:1fr;gap:38px}
     .hero-visual{width:min(400px,92%)}
     .fc-a{left:-6px;top:16px}
     .fc-b{right:-4px;bottom:22px}
+    .fc-c{right:-4px}
+    .fc-d{left:-6px}
+  }
+  @media (max-width:560px){
+    .float-card{padding:8px 11px;gap:8px;font-size:.78rem;white-space:nowrap}
+    .float-card small{font-size:.68rem}
+    .float-card .fc-ico{width:28px;height:28px;border-radius:9px}
+    .float-card .fc-ico svg{width:16px;height:16px}
   }
 
   /* ---------- media strip ---------- */
@@ -704,6 +716,8 @@
     /* hero float cards keep a gentle bob once they have popped in */
     html.anim .float-card.done{animation:bob 4.6s ease-in-out infinite alternate!important}
     html.anim .fc-b.done{animation-duration:5.4s!important;animation-delay:-2.2s!important}
+    html.anim .fc-c.done{animation-duration:5s!important;animation-delay:-1.1s!important}
+    html.anim .fc-d.done{animation-duration:4.9s!important;animation-delay:-3.1s!important}
   }
   @keyframes rv-up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
   @keyframes rv-up-sm{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -775,7 +789,15 @@
           <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
           <span>미션 참여<small>상품 검색 · 실제 방문</small></span>
         </div>
-        <div class="float-card fc-b rv rv-pop" style="--d:.66s">
+        <div class="float-card fc-c rv rv-pop" style="--d:.66s">
+          <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span>실유저 기반<small>프로그램이 아닌 실제 유저</small></span>
+        </div>
+        <div class="float-card fc-d rv rv-pop" style="--d:.8s">
+          <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+          <span>순위 상승<small>상품 노출 기회가 늘어요</small></span>
+        </div>
+        <div class="float-card fc-b rv rv-pop" style="--d:.94s">
           <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15.5 9.2c-.7-1-2-1.4-3.5-1.4-1.9 0-3.2 1-3.2 2.4 0 3.3 6.7 1.7 6.7 4.6 0 1.4-1.5 2.4-3.5 2.4-1.6 0-3-.6-3.7-1.6"/></svg></span>
           <span>보상 지급<small>참여가 방문으로 이어져요</small></span>
         </div>
