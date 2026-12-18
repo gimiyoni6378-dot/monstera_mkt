@@ -1432,6 +1432,7 @@
       if (!fired[m] && pct >= m) {
         fired[m] = true;
         send('scroll_depth', { percent_scrolled: m });
+        send('scroll_depth_' + m, { percent_scrolled: m });
       }
     });
   }
