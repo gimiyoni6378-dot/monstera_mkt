@@ -1423,6 +1423,11 @@ src="https://www.facebook.com/tr?id=1178495985152848&ev=PageView&noscript=1"
         cta_label: el.getAttribute('data-ga-label') || cleanText(el),
         link_url: el.href || ''
       });
+      if (typeof window.fbq === 'function') {
+        var ev = el.getAttribute('data-ga-event');
+        if (ev === 'signup_cta_click') window.fbq('trackCustom', 'SignupClick', {cta_location: el.getAttribute('data-ga-location') || ''});
+        if (ev === 'kakao_inquiry_click') window.fbq('trackCustom', 'KakaoClick', {cta_location: el.getAttribute('data-ga-location') || ''});
+      }
       return;
     }
     /* 메뉴·앵커 링크 */

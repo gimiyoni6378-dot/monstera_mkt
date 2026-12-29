@@ -13,7 +13,7 @@
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','G-E1K4DH5F49');
-document.addEventListener('click',function(e){var a=e.target.closest('[data-ga]');if(a&&window.gtag){gtag('event','partner_click',{cta_location:'partner',link_name:a.dataset.ga});}});
+document.addEventListener('click',function(e){var a=e.target.closest('[data-ga]');if(!a)return;if(window.gtag){gtag('event','partner_click',{cta_location:'partner',link_name:a.dataset.ga});}if(window.fbq&&a.dataset.ga==='kakao'){fbq('trackCustom','KakaoClick',{cta_location:'partner'});}});
 var sent={};window.addEventListener('scroll',function(){var h=document.documentElement;var pct=Math.round((h.scrollTop+h.clientHeight)/h.scrollHeight*100);[50,90].forEach(function(t){if(pct>=t&&!sent[t]){sent[t]=1;gtag('event','partner_scroll',{cta_location:'partner',link_name:'scroll_'+t});}});});
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/subsets/Paperlogy-dynamic-subset.css">
